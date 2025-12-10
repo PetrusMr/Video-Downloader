@@ -22,7 +22,7 @@ def baixar_video():
             status.setText("Nenhum diretório escolhido!")
             return
         
-        # Local dos arquivos (empacotado ou não)
+   
         if getattr(sys, 'frozen', False):
             base_path = sys._MEIPASS
         else:
@@ -31,7 +31,7 @@ def baixar_video():
         ffmpeg_path = os.path.join(base_path, "ffmpeg.exe")   # ← adicionado
         ffprobe_path = os.path.join(base_path, "ffprobe.exe") # ← adicionado
 
-        # Validar
+
         if not os.path.exists(yt_dlp_path):
             status.setText("yt-dlp.exe não encontrado!")
             return
@@ -39,14 +39,12 @@ def baixar_video():
         if not os.path.exists(ffmpeg_path) or not os.path.exists(ffprobe_path):
             status.setText("ffmpeg.exe ou ffprobe.exe não encontrados!")
             return
-        
-        # Template do yt-dlp (NÃO sanitizar!)
+
         caminho_video = os.path.join(pasta_video, "%(title)s.%(ext)s")
         caminho_video = caminho_video.replace("\\", "/")
 
         status.setText("Baixando...")
 
-        # Executar yt-dlp usando ffmpeg local
         subprocess.run([
             yt_dlp_path,
             "--ffmpeg-location", base_path,  # ffmpeg e ffprobe estão aqui
