@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+/venv
+
+# Build/Distribution (PyInstaller, etc.)
+/build
+/dist
+*.spec
+
+# Binaries
+ffmpeg.exe
+ffprobe.exe
+yt-dlp.exe
